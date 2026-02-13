@@ -1,0 +1,50 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T11:31:37.868Z",
+  "summary": "Core surprise greeting page, reveal-on-click behavior, romantic theme styling, and falling emoji spawning/cleanup are implemented. However, the diff introduces an unrequested backend canister file and additional unrequested frontend concerns (Internet Identity/React Query plumbing and footer attribution).",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Introduced backend canister code despite requirement that feature runs entirely in the browser/frontend and should not introduce backend canister logic.",
+      "reason": "BuildRequest explicitly states no backend canister logic; diff adds a backend actor file.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Added Internet Identity authentication/provider integration and React Query client plumbing, which are non-goals and not required for the surprise greeting feature.",
+      "reason": "BuildRequest non-goals include Internet Identity/auth; requirements focus on a pure frontend single-page interaction.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Added a promotional/footer attribution section (caffeine.ai link and copyright) not requested in the requirements.",
+      "reason": "No requirement mentions a footer or external link attribution; this is extra UI behavior/content.",
+      "evidence": [
+        "frontend/src/components/SurpriseGreeting.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/FallingEmojiLayer.tsx",
+    "frontend/src/components/SurpriseGreeting.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

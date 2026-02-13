@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Single-page HTML/CSS/JS “Surprise for Manfia” interactive greeting page with an “Open it” button that reveals a title/message and triggers falling emoji animations over a gradient background.",
+  "architectural_notes": [
+    "Pure client-side implementation (single HTML file with embedded CSS/JS)."
+  ],
+  "known_issues": [
+    "Provided HTML/JS snippet appears truncated mid-line (setInterval block and function not fully closed), which would cause a syntax error if used as-is."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-surprise-greeting-screen-that-matches-the-provided-html-concept-a-full-viewport-gradient-background-with-a-centered-card-containing-an-open-it-button-when-the-button-is-clicked-hide-the-button-and-reveal-a-title-and-message-text",
+      "title": "Create a single-page \"surprise greeting\" screen that matches the provided HTML concept: a full-viewport gradient background with a centered card containing an \"Open it\" button. When the button is clicked, hide the button and reveal a title and message text.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-falling-items-animation-layer-that-continuously-spawns-randomly-chosen-emoji-hearts-flowers-sparkles-at-random-horizontal-positions-near-the-top-of-the-viewport-and-animates-them-falling-to-the-bottom-while-rotating-and-fading-out-similar-to-the-provided-css-keyframes",
+      "title": "Implement a falling-items animation layer that continuously spawns randomly-chosen emoji (hearts/flowers/sparkles) at random horizontal positions near the top of the viewport and animates them falling to the bottom while rotating and fading out, similar to the provided CSS keyframes.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-animation-interval-timers-are-properly-cleaned-up-when-the-component-unmounts-or-when-the-surprise-has-not-been-opened-yet-to-avoid-background-cpu-usage-and-duplicated-intervals-during-navigation-or-hot-reload",
+      "title": "Ensure the animation interval/timers are properly cleaned up when the component unmounts or when the surprise has not been opened yet, to avoid background CPU usage and duplicated intervals during navigation or hot reload.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-romantic-pastel-visual-theme-not-blue-purple-consistent-across-the-page-a-soft-pink-rose-gradient-background-a-slightly-translucent-white-card-with-rounded-corners-and-subtle-shadow-and-a-warm-red-rose-primary-button-with-a-gentle-hover-and-pulse-effect",
+      "title": "Apply a coherent, romantic pastel visual theme (not blue/purple) consistent across the page: a soft pink/rose gradient background, a slightly translucent white card with rounded corners and subtle shadow, and a warm red/rose primary button with a gentle hover and pulse effect.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a single-page surprise greeting with centered card UI, gradient background, and an “Open it” button that reveals a title/message and triggers falling heart/flower emoji animations.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Single-page surprise greeting with reveal button and falling emoji animation",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

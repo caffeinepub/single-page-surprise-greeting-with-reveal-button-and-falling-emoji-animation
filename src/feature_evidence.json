@@ -1,0 +1,82 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-surprise-greeting-screen-that-matches-the-provided-html-concept-a-full-viewport-gradient-background-with-a-centered-card-containing-an-open-it-button-when-the-button-is-clicked-hide-the-button-and-reveal-a-title-and-message-text",
+      "featureTitle": "Create a single-page \"surprise greeting\" screen that matches the provided HTML concept: a full-viewport gradient background with a centered card containing an \"Open it\" button. When the button is clicked, hide the button and reveal a title and message text.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SurpriseGreeting.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-falling-items-animation-layer-that-continuously-spawns-randomly-chosen-emoji-hearts-flowers-sparkles-at-random-horizontal-positions-near-the-top-of-the-viewport-and-animates-them-falling-to-the-bottom-while-rotating-and-fading-out-similar-to-the-provided-css-keyframes",
+      "featureTitle": "Implement a falling-items animation layer that continuously spawns randomly-chosen emoji (hearts/flowers/sparkles) at random horizontal positions near the top of the viewport and animates them falling to the bottom while rotating and fading out, similar to the provided CSS keyframes.",
+      "files": [
+        "frontend/src/components/FallingEmojiLayer.tsx",
+        "frontend/src/components/SurpriseGreeting.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-animation-interval-timers-are-properly-cleaned-up-when-the-component-unmounts-or-when-the-surprise-has-not-been-opened-yet-to-avoid-background-cpu-usage-and-duplicated-intervals-during-navigation-or-hot-reload",
+      "featureTitle": "Ensure the animation interval/timers are properly cleaned up when the component unmounts or when the surprise has not been opened yet, to avoid background CPU usage and duplicated intervals during navigation or hot reload.",
+      "files": [
+        "frontend/src/components/FallingEmojiLayer.tsx",
+        "frontend/src/components/SurpriseGreeting.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-romantic-pastel-visual-theme-not-blue-purple-consistent-across-the-page-a-soft-pink-rose-gradient-background-a-slightly-translucent-white-card-with-rounded-corners-and-subtle-shadow-and-a-warm-red-rose-primary-button-with-a-gentle-hover-and-pulse-effect",
+      "featureTitle": "Apply a coherent, romantic pastel visual theme (not blue/purple) consistent across the page: a soft pink/rose gradient background, a slightly translucent white card with rounded corners and subtle shadow, and a warm red/rose primary button with a gentle hover and pulse effect.",
+      "files": [
+        "frontend/src/components/SurpriseGreeting.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

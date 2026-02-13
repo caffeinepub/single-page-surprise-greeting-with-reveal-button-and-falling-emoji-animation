@@ -1,0 +1,103 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Single-page surprise greeting with reveal button and falling emoji animation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single-page surprise greeting card with an initial “Open it” button that reveals title + message with a smooth entrance animation after click.",
+      "acceptanceCriteria": [
+        "On initial load, only the \"Open it\" button is visible inside the centered card.",
+        "After clicking the button, the button is hidden and the title and message become visible with a smooth fade/slide-in effect.",
+        "The screen remains usable and visually centered across common mobile and desktop viewport sizes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page React view that renders a full-viewport centered card with the “Open it ✨” button; on click, toggle UI state to hide the button and reveal the title/message content (matching the provided HTML concept)."
+        },
+        {
+          "path": "frontend/src/components/SurpriseGreeting.tsx",
+          "operation": "create",
+          "description": "Add a dedicated SurpriseGreeting component encapsulating the reveal state and markup for the button/title/message, keeping the UI centered and responsive; wire the reveal transition using CSS class toggles."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire SurpriseGreeting into the app root so it is the only rendered screen (single-page experience), without adding new routes or navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add a falling-emoji animation layer that spawns random romantic emoji across the viewport width, animates them falling/rotating/fading, and removes them after completion.",
+      "acceptanceCriteria": [
+        "After the button is clicked, falling emoji begin appearing and animating down the screen.",
+        "Emoji spawn positions vary across the full width of the viewport.",
+        "Each falling emoji element removes itself after its animation completes so the DOM does not grow unbounded.",
+        "The animation logic is free of syntax/runtime errors (the provided snippet is truncated and must be corrected in the app implementation)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FallingEmojiLayer.tsx",
+          "operation": "create",
+          "description": "Implement a React animation layer that, when activated, continuously spawns elements using a fixed-position overlay container with pointer-events disabled; pick emoji from the specified set and randomize horizontal position, size/speed, rotation, and opacity fade-out; ensure each spawned element self-removes after its animation completes."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add the corrected CSS keyframes for the fall animation (translate Y from above viewport to beyond bottom while rotating and fading), plus utility classes for the falling-emoji overlay and per-emoji animation styling."
+        },
+        {
+          "path": "frontend/src/components/SurpriseGreeting.tsx",
+          "operation": "modify",
+          "description": "Start the falling-emoji layer only after the reveal click by rendering/activating FallingEmojiLayer based on the opened state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Ensure falling-emoji timers/intervals are started only after reveal and are fully cleaned up on unmount to prevent duplicated intervals and background CPU usage.",
+      "acceptanceCriteria": [
+        "No falling items are spawned before the user clicks \"Open it\".",
+        "If the user navigates away and returns (or the component remounts), the animation does not accelerate due to multiple intervals running concurrently.",
+        "Browser performance remains stable after leaving the animation running for several minutes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FallingEmojiLayer.tsx",
+          "operation": "modify",
+          "description": "Use React effects to create spawning intervals/timeouts only when the layer is active; on cleanup/unmount, clear intervals/timeouts and detach any animationend listeners so repeated mounts do not duplicate spawners."
+        },
+        {
+          "path": "frontend/src/components/SurpriseGreeting.tsx",
+          "operation": "modify",
+          "description": "Ensure the FallingEmojiLayer is not mounted/active until the user has clicked “Open it”, preventing any pre-click spawning and avoiding background CPU usage."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a romantic pastel theme: soft pink/rose gradient background, translucent rounded card with subtle shadow, and a warm rose/red primary button with hover + gentle pulse.",
+      "acceptanceCriteria": [
+        "Background uses a soft pink/rose gradient and fills the entire viewport.",
+        "Card styling includes translucency, rounded corners, and a subtle shadow.",
+        "Primary button uses a rose/red palette with hover feedback and a gentle pulse animation.",
+        "Typography is clean and legible, using a modern sans-serif look."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Implement global styling for the full-viewport soft pink/rose gradient background; define card styles (translucent white, rounded corners, subtle shadow); define the primary rose/red button styling with hover feedback and a gentle pulse keyframe animation; ensure modern sans-serif typography and legible spacing."
+        },
+        {
+          "path": "frontend/src/components/SurpriseGreeting.tsx",
+          "operation": "modify",
+          "description": "Apply the new theme classes to the layout (background container, centered card, button, and revealed text) and add CSS-driven smooth fade/slide-in reveal transitions consistent with the romantic pastel design."
+        }
+      ]
+    }
+  ]
+}

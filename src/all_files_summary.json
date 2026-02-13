@@ -1,0 +1,17 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no methods defined.",
+  "feature_evidence.json": "Feature evidence listing implemented UI features, related files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Text mapping frontend file paths to short descriptions of their roles.",
+  "frontend/index.css": "Tailwind base theme with color variables and global styles for a red-toned UI theme.",
+  "frontend/index.html": "Basic HTML shell loading the React app via main.tsx.",
+  "frontend/src/App.tsx": "Renders the SurpriseGreeting component as the full app.",
+  "frontend/src/components/FallingEmojiLayer.tsx": "Spawns and animates falling emoji with interval and timeout cleanup.",
+  "frontend/src/components/SurpriseGreeting.tsx": "Manages reveal state and displays the button or greeting content with falling emoji and footer.",
+  "frontend/src/hooks/useActor.ts": "React hook creating and managing an authenticated or anonymous backend actor.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Context and hooks for Internet Identity authentication and state management.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder export for query hooks.",
+  "frontend/src/index.css": "Tailwind-based romantic pastel theme plus card, button, reveal, and falling emoji animation styles.",
+  "frontend/src/main.tsx": "Bootstraps React with QueryClient and InternetIdentityProvider, then renders App.",
+  "frontend/tailwind.config.js": "Tailwind configuration enabling dark mode, custom OKLCH color system, extended animations, and typography/container/animate plugins.",
+  "project_state.json": "Tracks project metadata for a single-page surprise greeting app, including features, issues, and pending requests."
+}

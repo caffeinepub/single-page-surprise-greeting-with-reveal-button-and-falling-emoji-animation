@@ -1,0 +1,99 @@
+{
+  "kind": "build_request",
+  "title": "Single-page surprise greeting with reveal button and falling emoji animation",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page \"surprise greeting\" screen that matches the provided HTML concept: a full-viewport gradient background with a centered card containing an \"Open it\" button. When the button is clicked, hide the button and reveal a title and message text.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "<button id=\"surpriseBtn\">Open it ✨</button>\n        \n        <h1 id=\"title\">Manfia - 1 year Senior 💖</h1>\n        <p class=\"message\" id=\"msg\">I Miss you 🥺🌸</p>",
+          "btn.addEventListener('click', () => {\n            btn.style.display = 'none';\n            title.style.display = 'block';\n            msg.style.display = 'block';\n            createFallingItems();\n        });"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On initial load, only the \"Open it\" button is visible inside the centered card.",
+        "After clicking the button, the button is hidden and the title and message become visible with a smooth fade/slide-in effect.",
+        "The screen remains usable and visually centered across common mobile and desktop viewport sizes."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a falling-items animation layer that continuously spawns randomly-chosen emoji (hearts/flowers/sparkles) at random horizontal positions near the top of the viewport and animates them falling to the bottom while rotating and fading out, similar to the provided CSS keyframes.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "const items = ['❤️', '🌸', '🌹', '💖', '🌼', '🌷', '✨'];",
+          "@keyframes fall {\n            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }\n            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }\n        }"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After the button is clicked, falling emoji begin appearing and animating down the screen.",
+        "Emoji spawn positions vary across the full width of the viewport.",
+        "Each falling emoji element removes itself after its animation completes so the DOM does not grow unbounded.",
+        "The animation logic is free of syntax/runtime errors (the provided snippet is truncated and must be corrected in the app implementation)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Ensure the animation interval/timers are properly cleaned up when the component unmounts or when the surprise has not been opened yet, to avoid background CPU usage and duplicated intervals during navigation or hot reload.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "setInterval(() => {"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No falling items are spawned before the user clicks \"Open it\".",
+        "If the user navigates away and returns (or the component remounts), the animation does not accelerate due to multiple intervals running concurrently.",
+        "Browser performance remains stable after leaving the animation running for several minutes."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a coherent, romantic pastel visual theme (not blue/purple) consistent across the page: a soft pink/rose gradient background, a slightly translucent white card with rounded corners and subtle shadow, and a warm red/rose primary button with a gentle hover and pulse effect.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "background: linear-gradient(135deg, #ffdde1, #ee9ca7);",
+          "background: rgba(255, 255, 255, 0.9);",
+          "background-color: #ff4757;",
+          "animation: pulse 2s infinite;"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Background uses a soft pink/rose gradient and fills the entire viewport.",
+        "Card styling includes translucency, rounded corners, and a subtle shadow.",
+        "Primary button uses a rose/red palette with hover feedback and a gentle pulse animation.",
+        "Typography is clean and legible, using a modern sans-serif look."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend files listed as immutable by the platform must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Do not introduce any backend canister logic for this feature; it must run entirely in the browser/frontend."
+  ],
+  "nonGoals": [
+    "User accounts, Internet Identity authentication, or any persistence of the greeting state.",
+    "Multi-page routing, admin editing of the message, or sharing/social features.",
+    "Replacing emoji with external image assets or integrating third-party animation libraries."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

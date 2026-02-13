@@ -1,0 +1,7 @@
+{
+  "frontend/src/App.tsx": "Main application component that renders the SurpriseGreeting component as the single-page experience.",
+  "frontend/src/components/SurpriseGreeting.tsx": "Core surprise greeting component with reveal state management, button/title/message display logic, and footer with attribution.",
+  "frontend/src/components/FallingEmojiLayer.tsx": "Falling emoji animation layer that spawns random romantic emoji at intervals with proper cleanup on unmount.",
+  "frontend/src/index.css": "Complete styling including romantic pastel pink/rose gradient theme, card styles, button animations (pulse), falling emoji keyframes, and responsive design.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as no backend queries are needed for this pure frontend feature."
+}
